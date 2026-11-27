@@ -13,102 +13,149 @@
 <style>
 :root {
   --maroon: #641c32;
-  --dark: #310d1b;
-  --burgundy: #4a1022;
-  --gold: #c9a66b;
-  --gold-light: #ead6a8;
+  --deep: #2b0b18;
+  --wine: #481326;
+  --gold: #c6a064;
+  --light-gold: #ead8b4;
   --ivory: #fffaf3;
-  --cream: #f5eadb;
-  --text: #49343a;
+  --cream: #f4eadf;
+  --ink: #49333a;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--ivory);
-  color: var(--text);
+  color: var(--ink);
   font-family: "Cormorant Garamond", serif;
   font-size: 19px;
   overflow-x: hidden;
 }
 
+button, input, select, textarea { font: inherit; }
+
 h1, h2, h3 {
   font-family: "Playfair Display", serif;
+  font-weight: 500;
 }
+
+.script { font-family: "Great Vibes", cursive; }
 
 section {
   position: relative;
-  padding: 90px 22px;
+  padding: 95px 22px;
   overflow: hidden;
 }
 
 .container {
-  max-width: 900px;
+  position: relative;
+  z-index: 2;
+  width: min(100%, 900px);
   margin: auto;
   text-align: center;
 }
 
-.eyebrow {
+.kicker {
   color: var(--gold);
-  letter-spacing: 5px;
+  font-family: "Playfair Display", serif;
+  font-size: 11px;
+  letter-spacing: 4px;
   text-transform: uppercase;
-  font-size: 13px;
-  margin-bottom: 17px;
 }
 
-.section-title {
+.heading {
   color: var(--maroon);
-  font-size: clamp(27px, 5vw, 40px);
-  font-weight: 500;
-  margin-bottom: 18px;
+  font-size: clamp(29px, 5vw, 43px);
+  margin: 13px 0;
 }
 
-.gold-line {
-  width: 90px;
+.rule {
+  width: 105px;
   height: 1px;
   background: var(--gold);
   margin: 22px auto 30px;
+  position: relative;
 }
 
-.script {
-  font-family: "Great Vibes", cursive;
+.rule:after {
+  content: "✦";
+  position: absolute;
+  top: -11px;
+  left: 45px;
   color: var(--gold);
-  font-size: clamp(40px, 8vw, 65px);
-  font-weight: 400;
+  background: var(--ivory);
+  padding: 0 7px;
+  font-size: 15px;
 }
 
-.body-copy {
-  max-width: 650px;
+.copy {
+  max-width: 680px;
   margin: auto;
-  line-height: 1.8;
-  font-size: 20px;
+  line-height: 1.85;
+  font-size: 21px;
 }
 
 .gold-button {
   display: inline-block;
   border: 1px solid var(--gold);
-  background: linear-gradient(135deg, #ead6a8, #bd9656);
-  color: var(--dark);
-  padding: 13px 30px;
+  background: linear-gradient(135deg, #f0dfbb, #c29b5d);
+  color: #32101d;
+  padding: 14px 30px;
   text-decoration: none;
-  letter-spacing: 2px;
   font-family: "Playfair Display", serif;
-  font-size: 12px;
+  font-size: 11px;
+  letter-spacing: 2px;
   cursor: pointer;
-  transition: .3s;
+  transition: .3s ease;
 }
 
 .gold-button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px #0002;
+  box-shadow: 0 10px 24px #0002;
+}
+
+.outline-button {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 13px 27px;
+  text-decoration: none;
+  font-family: "Playfair Display", serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* BUNGA MAWAR REALISTIS */
+
+.rose {
+  position: absolute;
+  z-index: 1;
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  pointer-events: none;
+  filter: drop-shadow(0 9px 15px #38101d30);
+}
+
+.rose-one {
+  top: -48px;
+  left: -58px;
+  border-radius: 0 0 100% 0;
+  transform: rotate(-12deg);
+}
+
+.rose-two {
+  right: -60px;
+  bottom: -55px;
+  border-radius: 100% 0 0 0;
+  transform: rotate(12deg);
+}
+
+.rose-small {
+  width: 145px;
+  height: 145px;
 }
 
 /* PEMBUKA */
@@ -118,113 +165,111 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 35px 20px;
+  padding: 45px 24px;
   color: white;
-  text-align: center;
   background:
-    linear-gradient(135deg, rgba(35,7,18,.91), rgba(100,28,50,.88)),
-    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85") center/cover;
+    linear-gradient(120deg, rgba(35,7,19,.94), rgba(91,20,43,.83)),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=90") center/cover;
 }
 
-.cover-border {
-  width: min(100%, 650px);
-  padding: 65px 25px;
-  border: 1px solid var(--gold);
-  outline: 1px solid rgba(201,166,107,.45);
-  outline-offset: 8px;
-  position: relative;
-}
-
-.cover-border::before,
-.cover-border::after {
-  content: "✦";
+.cover-rose {
   position: absolute;
-  color: var(--gold);
-  font-size: 25px;
-}
-
-.cover-border::before {
-  top: 12px;
-  left: 15px;
-}
-
-.cover-border::after {
-  bottom: 12px;
-  right: 15px;
-}
-
-.cover-small {
-  color: var(--gold-light);
-  letter-spacing: 5px;
-  font-size: 12px;
-  margin-bottom: 25px;
-}
-
-.cover-names {
-  font-family: "Great Vibes", cursive;
-  font-size: clamp(48px, 10vw, 82px);
-  line-height: 1.2;
-  color: var(--gold-light);
-  margin: 20px 0;
-}
-
-.cover-date {
-  color: white;
-  letter-spacing: 3px;
-  margin: 22px 0 35px;
-}
-
-.cover-to {
-  color: #f5e9df;
-  font-size: 17px;
-  line-height: 1.7;
-  margin-bottom: 25px;
-}
-
-/* ORNAMEN BUNGA FOTO */
-
-.flower {
-  position: absolute;
-  width: 170px;
-  height: 170px;
+  width: min(39vw, 350px);
+  height: min(39vw, 350px);
   object-fit: cover;
-  opacity: .9;
+  opacity: .88;
+  filter: drop-shadow(0 8px 18px #0005);
   pointer-events: none;
-  z-index: 1;
-  filter: drop-shadow(0 5px 12px #32101c33);
 }
 
-.flower.top-left {
-  top: -35px;
-  left: -45px;
+.cover-rose.left {
+  left: -95px;
+  top: 5%;
   border-radius: 0 0 100% 0;
-  transform: rotate(-15deg);
+  transform: rotate(-18deg);
 }
 
-.flower.bottom-right {
-  bottom: -40px;
-  right: -45px;
+.cover-rose.right {
+  right: -95px;
+  bottom: 2%;
   border-radius: 100% 0 0 0;
   transform: rotate(15deg);
 }
 
-.floral-section {
+.cover-frame {
   position: relative;
+  z-index: 2;
+  width: min(100%, 640px);
+  padding: 68px 25px 62px;
+  border: 1px solid var(--gold);
+  outline: 1px solid #d9bd83a0;
+  outline-offset: 8px;
+  text-align: center;
+  background: linear-gradient(145deg, #2b0b1870, #641c3240);
+  box-shadow: 0 20px 70px #0004;
 }
 
-/* SALAM */
+.cover-frame:before,
+.cover-frame:after {
+  content: "❧";
+  position: absolute;
+  color: var(--gold);
+  font-size: 32px;
+}
+
+.cover-frame:before { top: 8px; left: 15px; }
+.cover-frame:after { bottom: 8px; right: 15px; transform: rotate(180deg); }
+
+.cover-label {
+  color: var(--light-gold);
+  letter-spacing: 5px;
+  font-size: 11px;
+  font-family: "Playfair Display", serif;
+}
+
+.cover-frame .script {
+  color: var(--light-gold);
+  font-size: clamp(42px, 8vw, 62px);
+  margin: 24px 0 4px;
+}
+
+.cover-names {
+  color: #f1dfb9;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(48px, 10vw, 82px);
+  line-height: 1.15;
+  font-weight: 400;
+  margin: 10px 0 22px;
+  text-shadow: 0 3px 14px #0005;
+}
+
+.cover-date {
+  color: white;
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-bottom: 32px;
+}
+
+.cover-recipient {
+  color: #f4e9e0;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+/* SALAM PEMBUKA */
 
 #greeting {
   background: var(--ivory);
-  padding-top: 110px;
-  padding-bottom: 110px;
+  min-height: 570px;
+  display: flex;
+  align-items: center;
 }
 
 .arabic {
-  font-size: 30px;
   color: var(--maroon);
+  font-size: 34px;
   line-height: 2;
-  margin-bottom: 20px;
+  margin: 25px 0;
 }
 
 /* MEMPELAI */
@@ -233,141 +278,164 @@ section {
   background: var(--cream);
 }
 
+#couple:before,
+#couple:after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1px solid #c6a06460;
+  border-radius: 50%;
+}
+
+#couple:before { top: -125px; left: -90px; }
+#couple:after { bottom: -130px; right: -90px; }
+
 .couple-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 35px;
-  margin-top: 45px;
+  margin-top: 42px;
 }
 
-.person {
-  padding: 25px 15px;
-}
+.person { padding: 12px; }
 
-.photo-frame {
-  width: 220px;
+.photo-ornament {
+  width: 230px;
   height: 285px;
   margin: 0 auto 25px;
-  padding: 9px;
+  padding: 8px;
   border: 2px solid var(--gold);
   border-radius: 50% / 43%;
-  background: linear-gradient(145deg, #f4e2b8, #a77c40, #f5dfaa);
-  box-shadow: 0 12px 30px #4a102222;
+  background: linear-gradient(135deg, #f7e8c7, #a77d43, #f7e6bd);
+  box-shadow: 0 12px 28px #42132625;
 }
 
-.photo-frame img {
+.photo-ornament img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50% / 43%;
   border: 3px solid var(--ivory);
+  border-radius: 50% / 43%;
+  background: #eadfce;
 }
 
 .person h3 {
   color: var(--maroon);
   font-family: "Great Vibes", cursive;
-  font-size: 39px;
+  font-size: 43px;
   font-weight: 400;
-  margin-bottom: 8px;
+  line-height: 1.2;
 }
 
-.person .degree {
+.degree {
   color: var(--gold);
-  font-size: 16px;
-  margin-bottom: 15px;
+  margin: 5px 0 15px;
 }
 
-.person p {
-  line-height: 1.6;
-  font-size: 18px;
+.parents {
+  line-height: 1.55;
+  font-size: 19px;
 }
 
 /* AYAT */
 
-#verse {
-  background: var(--ivory);
-}
+#verse { background: var(--ivory); }
 
-.verse-card {
+.verse-panel {
   max-width: 760px;
   margin: 35px auto 0;
-  padding: 40px 25px;
-  border: 1px solid var(--gold);
+  padding: 48px 35px;
   background: #fffdf9;
-  box-shadow: 0 10px 35px #4a10220c;
+  border: 1px solid var(--gold);
+  outline: 1px solid #c6a06455;
+  outline-offset: 6px;
+  box-shadow: 0 15px 40px #4a102210;
 }
 
 .verse-arabic {
-  font-size: 27px;
-  line-height: 2.1;
   color: var(--maroon);
-  margin-bottom: 25px;
+  font-size: 29px;
+  line-height: 2.1;
+  margin-bottom: 24px;
 }
 
-.verse-translation {
-  line-height: 1.8;
-  font-size: 20px;
+.translation {
+  font-size: 21px;
+  line-height: 1.85;
   font-style: italic;
 }
 
-.verse-reference {
-  margin-top: 20px;
+.reference {
   color: var(--gold);
   letter-spacing: 2px;
+  margin-top: 20px;
+  font-family: "Playfair Display", serif;
+  font-size: 13px;
 }
 
 /* ACARA */
 
 #event {
-  background: var(--dark);
+  background:
+    linear-gradient(145deg, rgba(43,11,24,.97), rgba(91,24,48,.96));
   color: white;
 }
 
-#event .section-title {
-  color: var(--gold-light);
-}
+#event .heading { color: var(--light-gold); }
+#event .rule:after { background: var(--deep); }
 
 .event-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
   margin-top: 40px;
 }
 
 .event-card {
-  padding: 35px 20px;
+  position: relative;
+  padding: 37px 20px;
   border: 1px solid var(--gold);
-  background: linear-gradient(145deg, #641c32, #3b0e20);
-  box-shadow: 0 10px 30px #0003;
+  outline: 1px solid #c6a06455;
+  outline-offset: -7px;
+  background: linear-gradient(145deg, #70233c, #3b1022);
+  box-shadow: 0 15px 35px #0003;
+}
+
+.event-card:before {
+  content: "✦";
+  display: block;
+  color: var(--gold);
+  font-size: 21px;
+  margin-bottom: 12px;
 }
 
 .event-card h3 {
-  color: var(--gold-light);
-  font-size: 24px;
-  margin-bottom: 20px;
+  color: var(--light-gold);
+  font-size: 25px;
+  margin-bottom: 17px;
 }
 
-.event-card p {
-  line-height: 1.8;
-}
+.event-card p { line-height: 1.7; }
 
-.event-time {
-  color: var(--gold-light);
-  font-size: 22px;
-  margin-top: 10px;
+.event-date {
+  color: var(--light-gold);
+  font-size: 23px;
+  margin: 7px 0;
 }
 
 .venue {
-  margin-top: 40px;
+  margin-top: 42px;
   line-height: 1.8;
 }
 
 .venue strong {
   display: block;
-  color: var(--gold-light);
+  color: var(--light-gold);
   font-family: "Playfair Display", serif;
-  font-size: 23px;
-  margin-top: 8px;
+  font-size: 25px;
+  margin: 7px 0;
 }
 
 /* COUNTDOWN */
@@ -381,87 +449,92 @@ section {
   justify-content: center;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 35px;
+  margin-top: 38px;
 }
 
-.time-box {
-  width: 105px;
+.time-card {
+  width: 112px;
   padding: 20px 8px;
-  background: var(--maroon);
-  color: white;
+  background: linear-gradient(145deg, #6b2039, #3c1022);
   border: 1px solid var(--gold);
+  color: white;
+  box-shadow: 0 9px 20px #4a10221c;
 }
 
-.time-box strong {
+.time-card strong {
   display: block;
-  color: var(--gold-light);
+  color: var(--light-gold);
   font-family: "Playfair Display", serif;
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 500;
 }
 
-.time-box span {
+.time-card span {
   font-size: 14px;
   letter-spacing: 1px;
 }
 
-/* LOKASI DAN RSVP */
+/* LOKASI RSVP */
 
-#rsvp {
-  background: var(--ivory);
-}
+#rsvp { background: var(--ivory); }
 
-.location-card,
-.form-card {
-  max-width: 650px;
+.info-panel {
+  max-width: 670px;
   margin: 25px auto;
-  padding: 30px 22px;
-  background: white;
-  border: 1px solid #d9c39c;
-  box-shadow: 0 8px 28px #4a102210;
+  padding: 32px 25px;
+  background: #fffdf9;
+  border: 1px solid #d6bd91;
+  box-shadow: 0 10px 30px #4a102210;
 }
 
-.location-card h3 {
+.info-panel h3 {
   color: var(--maroon);
   font-size: 25px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
-.form-card {
+.form-panel {
+  max-width: 670px;
+  margin: 25px auto;
+  padding: 32px 25px;
   text-align: left;
+  background: #fffdf9;
+  border: 1px solid #d6bd91;
+  box-shadow: 0 10px 30px #4a102210;
 }
 
-.form-card h3 {
+.form-panel h3 {
   text-align: center;
   color: var(--maroon);
-  margin-bottom: 25px;
   font-size: 25px;
+  margin-bottom: 23px;
 }
 
-.form-card label {
+.form-panel label {
   display: block;
-  margin: 14px 0 7px;
   color: var(--maroon);
+  margin: 14px 0 7px;
 }
 
-.form-card input,
-.form-card select,
-.form-card textarea {
+.form-panel input,
+.form-panel select,
+.form-panel textarea {
+  display: block;
   width: 100%;
   padding: 13px;
-  border: 1px solid #d8c5a5;
-  background: #fffdf9;
-  font-family: inherit;
+  border: 1px solid #d9c6a7;
+  background: #fffaf3;
+  color: var(--ink);
   font-size: 18px;
-  color: var(--text);
+  border-radius: 0;
 }
 
-.form-card textarea {
-  min-height: 110px;
+.form-panel textarea {
+  min-height: 115px;
   resize: vertical;
 }
 
-.form-card button {
+.form-panel button {
   width: 100%;
   margin-top: 22px;
 }
@@ -471,74 +544,79 @@ section {
 #closing {
   color: white;
   background:
-    linear-gradient(rgba(43,8,22,.92), rgba(74,16,34,.94)),
-    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85") center/cover;
+    linear-gradient(120deg, rgba(37,7,19,.94), rgba(91,20,43,.91)),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=90") center/cover;
 }
 
-#closing h2 {
-  color: var(--gold-light);
-}
+#closing .heading { color: var(--light-gold); }
+#closing .rule:after { background: var(--deep); }
 
-.closing-names {
+.closing-script {
+  color: var(--light-gold);
   font-family: "Great Vibes", cursive;
-  font-size: clamp(45px, 9vw, 70px);
-  color: var(--gold-light);
-  margin-top: 30px;
+  font-size: clamp(48px, 9vw, 76px);
+  margin-top: 28px;
 }
 
 .footer {
-  padding: 20px;
+  background: #230914;
+  color: #e9d9c2;
   text-align: center;
-  color: #e9d7c0;
-  background: #240813;
+  padding: 20px;
   font-size: 15px;
 }
 
-/* ANIMASI */
+/* TRANSISI */
 
 .reveal {
   opacity: 0;
-  transform: translateY(25px);
+  transform: translateY(22px);
   transition: opacity .8s ease, transform .8s ease;
 }
 
-.reveal.show {
+.reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-@media(max-width: 650px) {
-  section {
-    padding: 75px 18px;
-  }
+@media (max-width: 650px) {
+  section { padding: 76px 18px; }
 
   .couple-grid,
   .event-grid {
     grid-template-columns: 1fr;
+    gap: 25px;
   }
 
-  .photo-frame {
-    width: 195px;
-    height: 255px;
+  .photo-ornament {
+    width: 205px;
+    height: 260px;
   }
 
-  .flower {
-    width: 110px;
-    height: 110px;
+  .rose {
+    width: 125px;
+    height: 125px;
   }
 
-  .cover-border {
-    padding: 55px 18px;
+  .cover-rose {
+    width: 185px;
+    height: 185px;
   }
 
-  .time-box {
+  .cover-rose.left { left: -75px; }
+  .cover-rose.right { right: -75px; }
+
+  .cover-frame { padding: 55px 18px; }
+
+  .time-card {
     width: 75px;
     padding: 15px 5px;
   }
 
-  .time-box strong {
-    font-size: 25px;
-  }
+  .time-card strong { font-size: 26px; }
+
+  .verse-panel { padding: 35px 20px; }
+  .verse-arabic { font-size: 24px; }
 }
 </style>
 </head>
@@ -547,20 +625,28 @@ section {
 
 <!-- HALAMAN PEMBUKA -->
 <section id="cover">
-  <div class="cover-border">
-    <p class="cover-small">UNDANGAN PERNIKAHAN</p>
+  <img class="cover-rose left"
+    src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=700&q=90"
+    alt="Mawar merah dan putih">
+
+  <img class="cover-rose right"
+    src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=90"
+    alt="Rangkaian bunga">
+
+  <div class="cover-frame">
+    <p class="cover-label">UNDANGAN PERNIKAHAN</p>
     <p class="script">The Wedding Of</p>
 
     <h1 class="cover-names">
       Nevy Bella<br>&amp;<br>Sulkifly
     </h1>
 
-    <p class="cover-date">SABTU, 24 APRIL 2027</p>
+    <p class="cover-date">SABTU · 24 APRIL 2027</p>
 
-    <div class="cover-to">
+    <p class="cover-recipient">
       Kepada Yth.<br>
       Bapak/Ibu/Saudara/i
-    </div>
+    </p>
 
     <button class="gold-button" onclick="openInvitation()">
       BUKA UNDANGAN
@@ -571,22 +657,22 @@ section {
 <main id="invitation" style="display:none">
 
 <!-- 1. SALAM PEMBUKA -->
-<section id="greeting" class="floral-section">
-  <img class="flower top-left"
-    src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=500&q=85"
-    alt="Bunga mawar">
+<section id="greeting">
+  <img class="rose rose-one"
+    src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=600&q=85"
+    alt="Mawar merah">
 
   <div class="container reveal">
-    <p class="eyebrow">Dengan memohon rahmat Allah SWT</p>
+    <p class="kicker">Dengan memohon rahmat Allah SWT</p>
     <div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 
-    <h2 class="section-title">
-      Assalamu'alaikum<br>Warahmatullahi Wabarakatuh
+    <h2 class="heading">
+      Assalamu'alaikum<br>
+      Warahmatullahi Wabarakatuh
     </h2>
+    <div class="rule"></div>
 
-    <div class="gold-line"></div>
-
-    <p class="body-copy">
+    <p class="copy">
       Dengan memohon rahmat dan ridho Allah SWT,
       kami bermaksud menyelenggarakan pernikahan putra-putri
       kami. Merupakan suatu kehormatan dan kebahagiaan bagi
@@ -595,69 +681,77 @@ section {
     </p>
   </div>
 
-  <img class="flower bottom-right"
-    src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=85"
+  <img class="rose rose-two"
+    src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=85"
     alt="Bunga putih">
 </section>
 
 <!-- 2. KEDUA MEMPELAI -->
-<section id="couple" class="floral-section">
+<section id="couple">
+  <img class="rose rose-one rose-small"
+    src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=85"
+    alt="Bunga mawar putih">
+
   <div class="container reveal">
-    <p class="eyebrow">Dua hati, satu tujuan</p>
-    <h2 class="section-title">Kedua Mempelai</h2>
-    <div class="gold-line"></div>
+    <p class="kicker">Dua hati, satu tujuan</p>
+    <h2 class="heading">Kedua Mempelai</h2>
+    <div class="rule"></div>
 
     <div class="couple-grid">
       <div class="person">
-        <div class="photo-frame">
-          <!-- Ganti foto ini dengan foto Nevy -->
-          <img src="assets/nevy.jpg" alt="Foto Nevy"
-            onerror="this.style.opacity='0';">
+        <div class="photo-ornament">
+          <img src="assets/nevy.jpg" alt="Foto Nevy">
         </div>
         <h3>Nevy Bella Samantha</h3>
         <p class="degree">S.Kom</p>
-        <p>Putri bungsu dari</p>
-        <p><strong>Bapak Hayat La Obo</strong></p>
-        <p>dan</p>
-        <p><strong>Ibu Mariani La Goa</strong></p>
+        <div class="parents">
+          Putri bungsu dari<br>
+          <strong>Bapak Hayat La Obo</strong><br>
+          dan<br>
+          <strong>Ibu Mariani La Goa</strong>
+        </div>
       </div>
 
       <div class="person">
-        <div class="photo-frame">
-          <!-- Ganti foto ini dengan foto Sulkifly -->
-          <img src="assets/sulkifly.jpg" alt="Foto Sulkifly"
-            onerror="this.style.opacity='0';">
+        <div class="photo-ornament">
+          <img src="assets/sulkifly.jpg" alt="Foto Sulkifly">
         </div>
         <h3>Abdul Sulkifly</h3>
         <p class="degree">S.H</p>
-        <p>Putra kedua dari</p>
-        <p><strong>Bapak La Ode Sarihi</strong></p>
-        <p>dan</p>
-        <p><strong>Ibu Yani Hayum Laamisa</strong></p>
+        <div class="parents">
+          Putra kedua dari<br>
+          <strong>Bapak La Ode Sarihi</strong><br>
+          dan<br>
+          <strong>Ibu Yani Hayum Laamisa</strong>
+        </div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- 3. AYAT AL-QURAN -->
-<section id="verse" class="floral-section">
-  <img class="flower top-left"
+  <img class="rose rose-two rose-small"
     src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=500&q=85"
     alt="Mawar merah">
+</section>
+
+<!-- 3. AYAT SUCI -->
+<section id="verse">
+  <img class="rose rose-one rose-small"
+    src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=500&q=85"
+    alt="Mawar">
 
   <div class="container reveal">
-    <p class="eyebrow">Janji suci pernikahan</p>
-    <h2 class="section-title">Dalam Ikatan Suci</h2>
-    <div class="gold-line"></div>
+    <p class="kicker">Janji suci pernikahan</p>
+    <h2 class="heading">Dalam Ikatan Suci</h2>
+    <div class="rule"></div>
 
-    <div class="verse-card">
+    <div class="verse-panel">
       <p class="verse-arabic">
         وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ
         أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ
         بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً
       </p>
 
-      <p class="verse-translation">
+      <p class="translation">
         "Dan di antara tanda-tanda kekuasaan-Nya ialah
         Dia menciptakan pasangan-pasangan untukmu dari
         jenismu sendiri agar kamu cenderung dan merasa
@@ -665,30 +759,38 @@ section {
         rasa kasih dan sayang."
       </p>
 
-      <p class="verse-reference">QS. Ar-Rum: 21</p>
+      <p class="reference">QS. AR-RUM: 21</p>
     </div>
   </div>
+
+  <img class="rose rose-two rose-small"
+    src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=85"
+    alt="Bunga putih">
 </section>
 
 <!-- 4. WAKTU DAN TEMPAT -->
 <section id="event">
+  <img class="rose rose-one rose-small"
+    src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=85"
+    alt="Mawar putih">
+
   <div class="container reveal">
-    <p class="eyebrow">Dengan penuh rasa syukur</p>
-    <h2 class="section-title">Waktu dan Tempat Acara</h2>
-    <div class="gold-line"></div>
+    <p class="kicker">Dengan penuh rasa syukur</p>
+    <h2 class="heading">Waktu dan Tempat Acara</h2>
+    <div class="rule"></div>
 
     <div class="event-grid">
       <div class="event-card">
         <h3>Akad Nikah</h3>
         <p>Sabtu</p>
-        <p class="event-time">24 April 2027</p>
+        <p class="event-date">24 April 2027</p>
         <p>Pukul 19.30 WIT</p>
       </div>
 
       <div class="event-card">
         <h3>Resepsi Pernikahan</h3>
         <p>Sabtu</p>
-        <p class="event-time">24 April 2027</p>
+        <p class="event-date">24 April 2027</p>
         <p>Pukul 20.30 WIT – selesai</p>
       </div>
     </div>
@@ -699,29 +801,33 @@ section {
       <p>Krooy, Kaimana</p>
     </div>
   </div>
+
+  <img class="rose rose-two rose-small"
+    src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=500&q=85"
+    alt="Mawar merah">
 </section>
 
-<!-- 5. COUNTDOWN -->
+<!-- 5. HITUNG MUNDUR -->
 <section id="countdown">
   <div class="container reveal">
-    <p class="eyebrow">Hari yang kami nantikan</p>
-    <h2 class="section-title">Menuju Hari Bahagia Kami</h2>
-    <div class="gold-line"></div>
+    <p class="kicker">Hari yang kami nantikan</p>
+    <h2 class="heading">Menuju Hari Bahagia Kami</h2>
+    <div class="rule"></div>
 
     <div class="countdown-grid">
-      <div class="time-box">
+      <div class="time-card">
         <strong id="days">00</strong>
         <span>Hari</span>
       </div>
-      <div class="time-box">
+      <div class="time-card">
         <strong id="hours">00</strong>
         <span>Jam</span>
       </div>
-      <div class="time-box">
+      <div class="time-card">
         <strong id="minutes">00</strong>
         <span>Menit</span>
       </div>
-      <div class="time-box">
+      <div class="time-card">
         <strong id="seconds">00</strong>
         <span>Detik</span>
       </div>
@@ -729,18 +835,18 @@ section {
   </div>
 </section>
 
-<!-- 6. LOKASI, RSVP DAN UCAPAN -->
-<section id="rsvp" class="floral-section">
-  <img class="flower top-left"
+<!-- 6. LOKASI, RSVP, UCAPAN -->
+<section id="rsvp">
+  <img class="rose rose-one rose-small"
     src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=85"
-    alt="Bunga mawar putih">
+    alt="Bunga mawar">
 
   <div class="container reveal">
-    <p class="eyebrow">Kami menantikan kehadiran Anda</p>
-    <h2 class="section-title">Lokasi Acara</h2>
-    <div class="gold-line"></div>
+    <p class="kicker">Kami menantikan kehadiran Anda</p>
+    <h2 class="heading">Lokasi Acara</h2>
+    <div class="rule"></div>
 
-    <div class="location-card">
+    <div class="info-panel">
       <h3>Gedung Pertemuan Krooy</h3>
       <p>Krooy, Kaimana, Papua Barat</p>
       <br>
@@ -751,69 +857,71 @@ section {
       </a>
     </div>
 
-    <div class="form-card">
+    <div class="form-panel">
       <h3>Konfirmasi Kehadiran</h3>
-
       <form id="rsvpForm">
         <label for="guestName">Nama</label>
-        <input id="guestName" type="text"
-          placeholder="Masukkan nama Anda" required>
+        <input id="guestName" type="text" placeholder="Masukkan nama Anda" required>
 
         <label for="guestCount">Jumlah tamu</label>
         <select id="guestCount" required>
           <option value="">Pilih jumlah tamu</option>
-          <option value="1 orang">1 orang</option>
-          <option value="2 orang">2 orang</option>
-          <option value="3 orang">3 orang</option>
-          <option value="4 orang">4 orang</option>
-          <option value="5 orang">5 orang</option>
+          <option>1 orang</option>
+          <option>2 orang</option>
+          <option>3 orang</option>
+          <option>4 orang</option>
+          <option>5 orang</option>
         </select>
 
         <label for="attendance">Konfirmasi kehadiran</label>
         <select id="attendance" required>
           <option value="">Pilih konfirmasi</option>
-          <option value="Insya Allah hadir">Insya Allah hadir</option>
-          <option value="Belum dapat hadir">Belum dapat hadir</option>
+          <option>Insya Allah hadir</option>
+          <option>Belum dapat hadir</option>
         </select>
 
-        <button class="gold-button" type="submit">
-          KIRIM KONFIRMASI
-        </button>
+        <button class="gold-button" type="submit">KIRIM KONFIRMASI</button>
       </form>
     </div>
 
-    <div class="form-card">
+    <div class="form-panel">
       <h3>Ucapan dan Doa</h3>
-
       <form id="wishForm">
         <label for="wishName">Nama</label>
-        <input id="wishName" type="text"
-          placeholder="Nama Anda" required>
+        <input id="wishName" type="text" placeholder="Nama Anda" required>
 
         <label for="wishMessage">Ucapan dan doa</label>
-        <textarea id="wishMessage"
-          placeholder="Tuliskan ucapan dan doa terbaik..." required></textarea>
+        <textarea id="wishMessage" placeholder="Tuliskan ucapan dan doa terbaik..." required></textarea>
 
-        <button class="gold-button" type="submit">
-          KIRIM UCAPAN
-        </button>
+        <button class="gold-button" type="submit">KIRIM UCAPAN</button>
       </form>
     </div>
   </div>
+
+  <img class="rose rose-two rose-small"
+    src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=500&q=85"
+    alt="Mawar merah">
 </section>
 
 <!-- 7. PENUTUP -->
 <section id="closing">
-  <div class="container reveal">
-    <p class="eyebrow">Terima kasih atas doa dan restunya</p>
-    <h2 class="section-title">Terima Kasih</h2>
-    <div class="gold-line"></div>
+  <img class="cover-rose left"
+    src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=600&q=85"
+    alt="Mawar merah">
 
-    <p class="body-copy">
+  <img class="cover-rose right"
+    src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=85"
+    alt="Mawar putih">
+
+  <div class="container reveal">
+    <p class="kicker">Terima kasih atas doa dan restunya</p>
+    <h2 class="heading">Terima Kasih</h2>
+    <div class="rule"></div>
+
+    <p class="copy">
       Merupakan suatu kehormatan dan kebahagiaan bagi kami
       apabila Bapak/Ibu/Saudara/i berkenan hadir untuk
       memberikan doa restu kepada kedua mempelai.
-
       <br><br>
       Terima kasih atas kehadiran, doa, dan restu
       yang diberikan kepada kami.
@@ -821,14 +929,13 @@ section {
 
     <br>
     <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
-
     <p style="margin-top:35px">Kami yang berbahagia,</p>
-    <div class="closing-names">Nevy &amp; Sulkifly</div>
+    <div class="closing-script">Nevy &amp; Kifly</div>
   </div>
 </section>
 
 <footer class="footer">
-  Dengan penuh cinta, Nevy &amp; Sulkifly · 2027
+  Dengan penuh cinta · Nevy &amp; Kifly · 2027
 </footer>
 
 </main>
@@ -837,40 +944,29 @@ section {
 function openInvitation() {
   document.getElementById("cover").style.display = "none";
   document.getElementById("invitation").style.display = "block";
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-
-  setTimeout(() => {
-    document.querySelectorAll(".reveal").forEach(el => {
-      el.classList.add("show");
-    });
-  }, 100);
+  window.scrollTo(0, 0);
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
 }
 
-// HITUNG MUNDUR WAKTU WIT (UTC+9)
+// Hitung mundur berdasarkan waktu WIT (UTC+9)
 const weddingDate = new Date("2027-04-24T19:30:00+09:00").getTime();
 
 function updateCountdown() {
-  const now = Date.now();
-  const distance = weddingDate - now;
+  const distance = weddingDate - Date.now();
 
   if (distance <= 0) {
-    document.getElementById("days").textContent = "00";
-    document.getElementById("hours").textContent = "00";
-    document.getElementById("minutes").textContent = "00";
-    document.getElementById("seconds").textContent = "00";
+    ["days", "hours", "minutes", "seconds"].forEach(id => {
+      document.getElementById(id).textContent = "00";
+    });
     return;
   }
 
   document.getElementById("days").textContent =
-    Math.floor(distance / (1000 * 60 * 60 * 24));
-
+    Math.floor(distance / 86400000);
   document.getElementById("hours").textContent =
-    Math.floor((distance / (1000 * 60 * 60)) % 24);
-
+    Math.floor((distance / 3600000) % 24);
   document.getElementById("minutes").textContent =
-    Math.floor((distance / (1000 * 60)) % 60);
-
+    Math.floor((distance / 60000) % 60);
   document.getElementById("seconds").textContent =
     Math.floor((distance / 1000) % 60);
 }
@@ -878,21 +974,19 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// ANIMASI SAAT HALAMAN DIGULIR
+// Animasi saat halaman terlihat
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      entry.target.classList.add("show");
+      entry.target.classList.add("visible");
     }
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll(".reveal").forEach(el => {
-  observer.observe(el);
-});
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-// KONFIRMASI MELALUI WHATSAPP
-// GANTI NOMOR DI BAWAH DENGAN NOMOR WHATSAPP ANDA
+// Ganti nomor berikut dengan nomor WhatsApp penerima.
+// Gunakan kode negara 62 tanpa angka 0 di depan.
 const whatsappNumber = "628XXXXXXXXXX";
 
 document.getElementById("rsvpForm").addEventListener("submit", function(e) {
@@ -915,7 +1009,6 @@ document.getElementById("rsvpForm").addEventListener("submit", function(e) {
   );
 });
 
-// UCAPAN DAN DOA MELALUI WHATSAPP
 document.getElementById("wishForm").addEventListener("submit", function(e) {
   e.preventDefault();
 
@@ -923,7 +1016,7 @@ document.getElementById("wishForm").addEventListener("submit", function(e) {
   const wish = document.getElementById("wishMessage").value;
 
   const message =
-    "Ucapan dan doa untuk Nevy & Sulkifly\n\n" +
+    "Ucapan dan doa untuk Nevy & Kifly\n\n" +
     "Nama: " + name + "\n" +
     "Ucapan: " + wish;
 
